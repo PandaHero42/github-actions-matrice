@@ -1,19 +1,19 @@
-name: Matrice Node x Ubuntu
+name: Version Node
 
-on:
-  workflow_dispatch:
+on: push
 
 jobs:
-  node-version:
+  version:
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        version_ubuntu: [22, 24]
-        version_node: [18, 20, 22]
-    runs-on: ubuntu-${{ matrix.version_ubuntu }}.04
+        ubuntu: [22, 24]
+        node: [18, 20, 22]
     steps:
-      - name: Installer Node ${{ matrix.version_node }}
+      - name: Installer Node.js 18
         uses: actions/setup-node@v6.1.0
         with:
-          node-version: ${{ matrix.version_node }}
+          node-version: 18
+
       - name: Afficher la version de Node
         run: node --version
